@@ -1,0 +1,589 @@
+/* ==========================================================
+   Beni Wonka – Portfolio
+   Reines HTML + CSS, kein JavaScript.
+   Farben: grauer Grund, Neon-Gelb als Akzent.
+   ========================================================== */
+
+/* ==========================================================
+   Schrift: DM Sans (selbst gehostet, SIL Open Font License)
+   ========================================================== */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #e4e4e4;
+  --card: #e4e4e4;
+  --neon: #e9ff38;
+  --ink: #000;
+  --ink-soft: #d3d3d4;
+  --bar-h: 56px;
+  --pad: 16px;
+  --font: "DM Sans", "Helvetica Neue", Helvetica, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Kopfleiste ---------- */
+
+.bar {
+  background: var(--neon);
+  border-bottom: 1px solid var(--ink);
+  min-height: var(--bar-h);
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  text-transform: none;
+  line-height: 1;
+}
+.logo::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  flex: none;
+}
+
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.bar nav a {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.bar nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+/* ---------- Startseite ---------- */
+
+.intro {
+  margin: 0;
+  padding: 10px var(--pad);
+  border-bottom: 1px solid var(--ink);
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+main { flex: 1; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pad);
+  padding: var(--pad);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.thumb {
+  display: block;
+  padding: 12px 12px 0;
+}
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 16px;
+  margin-top: auto;
+}
+.cap strong {
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.cap span {
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+}
+
+.card:focus-visible { background: var(--neon); }
+.card:focus-visible .cap span { color: var(--ink); }
+@media (hover: hover) {
+  .card:hover { background: var(--ink-soft); }
+  .card:hover .cap span { color: var(--ink); }
+  .arrow:hover { background: var(--neon); }
+  .bar nav a:hover { border-bottom-color: var(--ink); }
+}
+
+/* ---------- Projekt- und About-Seite ---------- */
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - var(--bar-h) - 1px - 52px);
+}
+
+.text {
+  background: var(--neon);
+  border-right: 1px solid var(--ink);
+  padding: 28px var(--pad) var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.text > div { max-width: 38rem; }
+
+.text .meta {
+  margin: 0 0 56px;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+.text h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+.text .sub {
+  margin: 0 0 40px;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.text p { margin: 0 0 1em; max-width: 34rem; }
+.text h2 {
+  margin: 2.2em 0 0.6em;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.text .ext { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 1.4em; }
+.text .ext a,
+.awards a { font-weight: 400; text-underline-offset: 3px; }
+
+.awards li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 34rem;
+  padding: 8px 0;
+  border-top: 1px solid var(--ink);
+}
+.awards li:last-child { border-bottom: 1px solid var(--ink); }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.text .pager { max-width: none; }
+.pager a { text-underline-offset: 3px; }
+
+/* ---------- Slider (CSS scroll-snap, Pfeile als Anker-Links) ---------- */
+
+.slider {
+  position: relative;
+  background: var(--card);
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  display: grid;
+  place-items: center;
+  padding: 72px 72px 64px;
+  min-height: calc(100vh - var(--bar-h) - 1px - 52px);
+}
+.slide img {
+  max-width: 100%;
+  max-height: calc(100vh - var(--bar-h) - 260px);
+  min-height: 0;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+}
+
+.slide figcaption {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  font-size: 3.4rem;
+  font-weight: 300;
+  line-height: 1;
+  text-decoration: none;
+  padding-bottom: 8px;
+  transition: background-color 0.12s ease;
+}
+.arrow.prev { left: 4px; }
+.arrow.next { right: 4px; }
+.arrow:focus-visible { background: var(--neon); }
+
+/* Porträt auf der About-Seite: ein Bild, keine Pfeile */
+.portrait .slide.only { height: 100%; padding: var(--pad); min-height: 0; }
+.portrait .slide.only img { max-height: calc(100vh - var(--bar-h) - 1px - 52px - 2 * var(--pad)); }
+
+/* ---------- Fußzeile ---------- */
+
+.foot {
+  padding: 16px var(--pad);
+  border-top: 1px solid var(--ink);
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Tablet & Smartphone */
+@media (max-width: 600px) {
+  :root { --pad: 12px; }
+
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .bar { padding-top: 10px; padding-bottom: 0; gap: 2px 16px; }
+  .logo { font-size: 1.4rem; }
+  .logo::before { width: 22px; height: 22px; }
+  .bar nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+  .bar nav a {
+    font-size: 1rem;
+    padding: 12px 0;           /* ausreichend große Tippfläche */
+  }
+
+  .intro { font-size: 0.9rem; }
+
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
+  .thumb { padding: 8px 8px 0; }
+  .cap { padding: 10px 8px 12px; }
+  .cap strong { font-size: 1.15rem; }
+  .cap span { font-size: 0.78rem; }
+
+  /* Projektseite: Text oben, Galerie darunter */
+  .project { grid-template-columns: 1fr; min-height: 0; }
+  .text { border-right: 0; border-bottom: 1px solid var(--ink); gap: 28px; padding-top: 20px; }
+  .text .meta { margin-bottom: 28px; font-size: 0.85rem; }
+  .text h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
+  .text .sub { margin-bottom: 24px; }
+  .text .pager { flex-direction: column; gap: 6px; }
+
+  .slider { height: auto; }
+  .track { height: auto; }
+  .slide {
+    min-height: 0;
+    height: 72vh;
+    height: 72svh;
+    padding: 20px 12px 44px;
+  }
+  .slide img { max-height: calc(72svh - 70px); }
+  .slide figcaption { left: auto; right: var(--pad); bottom: 12px; }
+
+  /* Pfeile als Leiste unter dem Bild, damit sie das Bild nicht verdecken */
+  .arrow {
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 52px;
+    height: 44px;
+    font-size: 2.4rem;
+    padding-bottom: 6px;
+  }
+  .arrow.prev { left: 0; }
+  .arrow.next { left: 52px; right: auto; }
+  .slide figcaption { bottom: 12px; }
+
+  .portrait .slide.only { height: auto; padding: 12px; }
+  .portrait .slide.only img { max-height: none; width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .cap strong { font-size: 1rem; }
+  .bar nav a { font-size: 0.92rem; }
+}
+
+/* Querformat auf dem Smartphone */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .slide { height: 100vh; height: 100svh; }
+  .slide img { max-height: calc(100svh - 70px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { scroll-behavior: auto; }
+  .card, .arrow { transition: none; }
+}
+
+@media print {
+  .bar nav, .arrow { display: none; }
+}
+
+/* ==========================================================
+   Ansicht umschalten: Bilder / Liste (nur CSS, Radio-Buttons)
+   ========================================================== */
+
+.vt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.intro p { margin: 0; }
+
+.toggle { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; }
+.toggle span { margin-right: 4px; }
+.toggle label {
+  cursor: pointer;
+  padding: 3px 12px;
+  border: 1px solid var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  user-select: none;
+}
+#v-bilder:checked ~ .intro label[for="v-bilder"],
+#v-liste:checked ~ .intro label[for="v-liste"] { background: var(--neon); font-weight: 700; }
+#v-bilder:focus-visible ~ .intro label[for="v-bilder"],
+#v-liste:focus-visible ~ .intro label[for="v-liste"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Beschreibung nur in der Listenansicht */
+.cap .desc { display: none; }
+
+/* ----- Listenansicht ----- */
+#v-liste:checked ~ main .grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+}
+#v-liste:checked ~ main .grid li { border-bottom: 1px solid var(--ink); }
+#v-liste:checked ~ main .card { background: transparent; height: auto; }
+#v-liste:checked ~ main .thumb { display: none; }
+#v-liste:checked ~ main .cap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.6fr) minmax(0, 1.1fr);
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 18px var(--pad);
+}
+#v-liste:checked ~ main .cap strong { font-size: 1.7rem; }
+#v-liste:checked ~ main .cap .desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+#v-liste:checked ~ main .cap .cat { font-size: 0.95rem; color: var(--ink); }
+#v-liste:checked ~ main .card:focus-visible { background: var(--neon); }
+@media (hover: hover) {
+  #v-liste:checked ~ main .card:hover { background: var(--ink-soft); }
+}
+
+@media (max-width: 800px) {
+  .toggle { width: 100%; }
+  #v-liste:checked ~ main .cap {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 14px var(--pad);
+  }
+  #v-liste:checked ~ main .cap strong { font-size: 1.5rem; }
+  #v-liste:checked ~ main .cap .desc { -webkit-line-clamp: 4; line-clamp: 4; font-size: 0.95rem; }
+  #v-liste:checked ~ main .cap .cat { order: 3; font-size: 0.85rem; margin-top: 4px; }
+}
+
+/* ==========================================================
+   Sticky Navigation
+   ========================================================== */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Anker-Sprünge (Slider-Pfeile) sollen nicht unter der Leiste landen */
+.slide { scroll-margin-top: calc(var(--bar-h) + 8px); }
+@media (max-width: 800px) {
+  .slide { scroll-margin-top: 110px; }
+}
+
+@media print {
+  .bar { position: static; }
+}
+
+/* ==========================================================
+   Feinschliff: abgerundete Ansicht-Buttons, langsamere Hover-Effekte
+   ========================================================== */
+
+.toggle label {
+  border-radius: 999px;
+  padding: 3px 14px;
+  transition: background-color 0.4s ease;
+}
+
+.card { transition: background-color 0.45s ease; }
+
+.bar nav a { transition: border-color 0.45s ease; }
+
+.arrow { transition: background-color 0.45s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle label, .card, .bar nav a, .arrow { transition: none; }
+}
+
+/* ==========================================================
+   Kategorie, Unterkategorie und Jahr
+   ========================================================== */
+
+/* Bilder-Ansicht: eine Zeile „Kategorie – Unterkategorie, Jahr“ */
+.meta3 { display: flex; flex-wrap: wrap; }
+.meta3 .k::after { content: "\00a0–\00a0"; }
+.meta3 .u::after { content: ",\00a0"; }
+
+/* Listen-Ansicht (Desktop): fünf Spalten mit Kopfzeile */
+#v-liste:checked ~ main .cap {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.3fr) minmax(0, 0.9fr) minmax(0, 1.1fr) 5rem;
+}
+#v-liste:checked ~ main .cap .j { text-align: right; }
+
+#v-liste:checked ~ main .meta3 { display: contents; }
+#v-liste:checked ~ main .meta3 .k::after,
+#v-liste:checked ~ main .meta3 .u::after { content: none; }
+#v-liste:checked ~ main .cap .k,
+#v-liste:checked ~ main .cap .u,
+#v-liste:checked ~ main .cap .j { font-size: 0.95rem; color: var(--ink); }
+
+/* Listen-Ansicht (Mobil): wieder eine Zeile unter der Beschreibung */
+@media (max-width: 800px) {
+    #v-liste:checked ~ main .cap { grid-template-columns: 1fr; }
+  #v-liste:checked ~ main .meta3 { display: flex; flex-wrap: wrap; order: 3; margin-top: 4px; }
+  #v-liste:checked ~ main .meta3 .k::after { content: "\00a0–\00a0"; }
+  #v-liste:checked ~ main .meta3 .u::after { content: ",\00a0"; }
+  #v-liste:checked ~ main .cap .k,
+  #v-liste:checked ~ main .cap .u,
+  #v-liste:checked ~ main .cap .j { font-size: 0.85rem; text-align: left; }
+}
+
+/* ==========================================================
+   Logo (SVG) und Abstand des Jahres zum rechten Rand
+   ========================================================== */
+
+.logo::before { content: none; }
+.logo img { display: block; height: 30px; width: auto; }
+@media (max-width: 800px) {
+  .logo img { height: 24px; }
+  .logo::before { content: none; }
+}
+
+/* Listenansicht (Desktop): Jahr mit mehr Luft zum rechten Rand */
+@media (min-width: 801px) {
+  #v-liste:checked ~ main .cap { padding-right: clamp(32px, 5vw, 80px); }
+}
