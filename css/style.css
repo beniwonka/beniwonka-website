@@ -268,7 +268,6 @@ main { flex: 1; }
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
 }
 
 .slides img {
@@ -278,7 +277,6 @@ main { flex: 1; }
   width: auto;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
 }
 
 .slide figcaption {
