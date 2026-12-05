@@ -271,6 +271,16 @@ main { flex: 1; }
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
 }
 
+.slider img {
+  max-width: 75%;
+  max-height: calc(100vh - var(--bar-h) - 260px);
+  min-height: 0;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
+}
+
 .slide figcaption {
   position: absolute;
   left: var(--pad);
