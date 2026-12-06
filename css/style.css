@@ -192,7 +192,7 @@ main { flex: 1; }
 
 .text .meta {
   margin: 0 0 56px;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   letter-spacing: -0.01em;
 }
 .text h1 {
@@ -295,7 +295,7 @@ main { flex: 1; }
   position: absolute;
   left: var(--pad);
   bottom: var(--pad);
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   letter-spacing: -0.01em;
 }
 
@@ -445,7 +445,7 @@ main { flex: 1; }
 }
 .intro p { margin: 0; }
 
-.toggle { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; }
+.toggle { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; }
 .toggle span { margin-right: 4px; }
 .toggle label {
   cursor: pointer;
@@ -505,7 +505,7 @@ main { flex: 1; }
     padding: 14px var(--pad);
   }
   #v-liste:checked ~ main .cap strong { font-size: 1.25rem; }
-  #v-liste:checked ~ main .cap .desc { -webkit-line-clamp: 4; line-clamp: 4; font-size: 0.95rem; }
+  #v-liste:checked ~ main .cap .desc { -webkit-line-clamp: 4; line-clamp: 4; font-size: 0.8rem; }
   #v-liste:checked ~ main .cap .cat { order: 3; font-size: 0.85rem; margin-top: 4px; }
 }
 
@@ -569,7 +569,7 @@ main { flex: 1; }
 #v-liste:checked ~ main .meta3 .u::after { content: none; }
 #v-liste:checked ~ main .cap .k,
 #v-liste:checked ~ main .cap .u,
-#v-liste:checked ~ main .cap .j { font-size: 0.95rem; color: var(--ink); }
+#v-liste:checked ~ main .cap .j { font-size: 0.8rem; color: var(--ink); }
 
 /* Listen-Ansicht (Mobil): wieder eine Zeile unter der Beschreibung */
 @media (max-width: 800px) {
