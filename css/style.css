@@ -152,7 +152,7 @@ main { flex: 1; }
   margin-top: auto;
 }
 .cap strong {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 400;
   letter-spacing: -0.06em;
   line-height: 1;
@@ -479,7 +479,7 @@ main { flex: 1; }
   align-items: baseline;
   padding: 18px var(--pad);
 }
-#v-liste:checked ~ main .cap strong { font-size: 1.5rem; }
+#v-liste:checked ~ main .cap strong { font-size: 1.25rem; }
 #v-liste:checked ~ main .cap .desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;
