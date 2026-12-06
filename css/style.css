@@ -249,6 +249,8 @@ main { flex: 1; }
   position: relative;
   background: var(--card);
   min-width: 0;
+  align-content: center;
+  margin-left: 15%;
 }
 
 .track {
